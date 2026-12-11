@@ -24,6 +24,24 @@
                     }
                 }
             }
+        },
+        "kyvernoPolicyExceptions": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "legacy": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            }
         }
     }
 }
