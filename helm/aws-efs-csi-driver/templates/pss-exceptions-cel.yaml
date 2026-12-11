@@ -1,4 +1,5 @@
-{{- if and .Values.global.podSecurityStandards.enforced .Values.kyvernoPolicyExceptions.enabled }}
+{{- /* Rendered only when the cluster serves the CEL PolicyException API. */}}
+{{- if and (.Capabilities.APIVersions.Has "policies.kyverno.io/v1/PolicyException") .Values.global.podSecurityStandards.enforced .Values.kyvernoPolicyExceptions.enabled }}
 apiVersion: policies.kyverno.io/v1
 kind: PolicyException
 metadata:
