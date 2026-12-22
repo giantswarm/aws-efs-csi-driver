@@ -157,7 +157,7 @@ Any other key in .Values passes through to upstream automatically.
 {{/* Keys that belong to the bundle chart itself (never forwarded) */}}
 {{- $bundleOnlyKeys := list "ociRepositoryUrl" "clusterID" "clusterName" "aws" -}}
 {{/* Keys forwarded as workload extras (not under upstream:) */}}
-{{- $extrasKeys := list "networkPolicy" "verticalPodAutoscaler" "global" -}}
+{{- $extrasKeys := list "networkPolicy" "verticalPodAutoscaler" "global" "kyvernoPolicyExceptions" -}}
 {{/* Keys with special handling */}}
 {{- $specialKeys := list "image" "sidecars" "controller" "node" "storageClasses" -}}
 {{- $reservedKeys := concat $bundleOnlyKeys $extrasKeys $specialKeys -}}
@@ -195,6 +195,7 @@ Any other key in .Values passes through to upstream automatically.
 
 {{/* Assemble workload values: upstream + extras */}}
 {{- $workloadValues := dict "upstream" $upstreamValues -}}
+{{- $_ := set $workloadValues "kyvernoPolicyExceptions" .Values.kyvernoPolicyExceptions -}}
 {{- $_ := set $workloadValues "networkPolicy" .Values.networkPolicy -}}
 {{- $_ := set $workloadValues "verticalPodAutoscaler" .Values.verticalPodAutoscaler -}}
 {{- $_ := set $workloadValues "global" .Values.global -}}
